@@ -1,248 +1,624 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
-<script src="./platform.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta charset="UTF-8">
+          <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+          <script src="./platform.js"></script>
+    <!--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- Для корректной работы в iframe ВК -->
 <meta name="format-detection" content="telephone=no">
-<title>Загадки! — для всей семьи</title>
-<meta name="description" content="Народные загадки для всей семьи">
+<!-- ====== ПРИМЕНЯЕМ ТЕМУ ДО ЗАГРУЗКИ СТРАНИЦЫ ====== -->
 <script>
-(function(){
-  try {
-    const P = (window.__PLATFORM && window.__PLATFORM.storagePrefix) || '';
-    const KEY = P + 'riddles_theme_v1';
-    const saved = localStorage.getItem(KEY) || 'light';
-    document.documentElement.setAttribute('data-theme', saved);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
-})();
-// Определяем слабое устройство
-(function(){
-  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const weakCPU = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
-  const lowRAM = navigator.deviceMemory && navigator.deviceMemory <= 2;
-  if (isMobile && (weakCPU || lowRAM)) {
-    document.documentElement.classList.add('weak-device');
-  }
+    (function() {
+        const PREFIX = (window.__PLATFORM && window.__PLATFORM.storagePrefix) || '';
+        const THEME_KEY = PREFIX + 'wordgame_theme';
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        const themeColors = {
+            light: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            dark: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)',
+            blue: 'linear-gradient(135deg, #4a9eff 0%, #6c5ce7 100%)',
+            green: 'linear-gradient(135deg, #43a047 0%, #1b5e20 100%)'
+        };
+        
+        const style = document.createElement('style');
+        style.id = 'themePreloadStyle';
+        style.textContent = `
+            body {
+                background: ${themeColors[savedTheme] || themeColors.light} !important;
+                min-height: 100vh;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        `;
+        document.head.appendChild(style);
+    })();
+    // Определяем «слабое» устройство
+(function() {
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const weakCPU = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+    const lowRAM = navigator.deviceMemory && navigator.deviceMemory <= 4;
+    const isWeak = isMobile && (weakCPU || lowRAM);
+
+    if (isWeak) {
+        document.documentElement.classList.add('weak-device');
+        console.log('📱 Слабое устройство: отключаем тяжёлые эффекты');
+    }
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- ==================================================== -->
+<script>
+    (function() {
+        const PREFIX = (window.__PLATFORM && window.__PLATFORM.storagePrefix) || '';
+        const THEME_KEY = PREFIX + 'wordgame_theme';
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'light';        
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        const themeColors = {
+            light: {
+                card: 'rgba(255, 255, 255, 0.98)',
+                text: '#1f2937',
+                muted: '#9ca3af',
+                border: '#f3f4f6'
+            },
+            dark: {
+                card: '#1a1a2e',
+                text: '#e5e7eb',
+                muted: '#9ca3af',
+                border: '#2d2d44'
+            },
+            blue: {
+                card: '#f0f8ff',
+                text: '#1a365d',
+                muted: '#5a7a9a',
+                border: '#c5dff8'
+            },
+            green: {
+                card: '#f0f7f0',
+                text: '#1a3a1a',
+                muted: '#5a7a5a',
+                border: '#c5e0c5'
+            }
+        };
+        
+        const colors = themeColors[savedTheme] || themeColors.light;
+        
+        const style = document.createElement('style');
+        style.id = 'themeMenuStyle'; // ← добавляем id
+        style.textContent = `
+            /* ===== СТИЛИ ДЛЯ МЕНЮ (ПРЕДОТВРАЩАЮТ МЕЛЬКАНИЕ) ===== */
+            #startScreen {
+                opacity: 0 !important;
+                transition: opacity 0.5s ease !important;
+            }
+            #startScreen.loaded {
+                opacity: 1 !important;
+            }
+ .start-screen__content{ background: ${colors.card} !important; color: ${colors.text} !important; border-radius: 40px; padding: 48px 40px 36px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3); transition: background 0.4s ease, color 0.4s ease;}
+            .start-screen__title {
+                color: ${colors.text} !important;
+            }
+            .start-screen__subtitle {
+                color: ${colors.muted} !important;
+            }
+            .start-screen__bottom {
+                border-top-color: ${colors.border} !important;
+            }
+            .start-screen__btn--rules {
+                background: ${savedTheme === 'dark' ? '#2d2d44' : '#f3f4f6'} !important;
+                color: ${savedTheme === 'dark' ? '#e5e7eb' : '#4b5563'} !important;
+            }
+            .start-screen__icon-btn {
+                background: ${savedTheme === 'dark' ? '#2d2d44' : '#f3f4f6'} !important;
+            }
+            .start-screen__footer {
+                color: ${savedTheme === 'dark' ? '#6b7280' : '#d1d5db'} !important;
+            }
+        `;
+        document.head.appendChild(style);
+    })();
+</script>
+ <script>
+  // Явно задаем глобальную переменную для консоли и фрейма
+  window.vkBridge = vkBridge; 
+</script>
 <style>
-.start-stats{display:flex;gap:28px;justify-content:center;margin:0 0 16px}
-.start-stat{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:1.15em;color:var(--text,#333)}
-.start-stat__row{display:inline-flex;align-items:center;gap:6px}
-.start-stat__label{font-size:.6em;font-weight:600;opacity:.7}
-.level-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72)}
-.level-overlay.show{display:flex}
-.level-overlay__box{text-align:center;animation:levelPop .5s ease}
-.level-overlay__line{font-family:Inter,sans-serif;font-weight:800;line-height:1.15;background:linear-gradient(180deg,#ffe9a8,#f7c948 45%,#e0a020);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f7c948;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.level-overlay__line:first-child{font-size:clamp(28px,7vw,44px)}
-.level-overlay__line:last-child{font-size:clamp(56px,16vw,110px)}
-.level-overlay__deco{pointer-events:none}
-.level-overlay__deco.start-deco--cloud,.level-overlay__deco.start-deco--star,.level-overlay__deco.start-deco--leaf,.level-overlay__deco.start-deco--berry{opacity:.95;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
-.level-overlay__deco.start-deco-float{animation:levelDecoFloat 3.5s ease-in-out infinite}
-@keyframes levelDecoFloat{
-0%,100%{transform:translateY(0) rotate(0deg) scale(var(--s,1))}
-50%{transform:translateY(-14px) rotate(4deg) scale(var(--s,1))}
-}
-@keyframes levelPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+
+    /* Сброс отступов для iframe ВК */
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden;
+    }
 </style>
-    <link rel="stylesheet" href="style.min.css">
+    <title>Словарекс — составь слова из букв</title>
+    <meta name="description" content="Составь как можно больше слов из заданных букв. Развивай словарный запас и скорость мышления.">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="style.min.css">
 </head>
+
 <body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
-  <div id="startScreen" class="start-screen">
-    <div class="start-bg" aria-hidden="true"></div>
-    <div class="start-content">
-      <div class="start-logo" aria-hidden="true">
-        <span class="sprite sprite--i2-logo" style="--sprite-size:64px"></span>
-      </div>
-      <h1 class="start-title" aria-label="Загадки!">
-        <span class="start-title-letter" style="--i:0">З</span><span class="start-title-letter" style="--i:1">а</span><span class="start-title-letter" style="--i:2">г</span><span class="start-title-letter" style="--i:3">а</span><span class="start-title-letter" style="--i:4">д</span><span class="start-title-letter" style="--i:5">к</span><span class="start-title-letter" style="--i:6">и</span><span class="start-title-letter" style="--i:7">!</span>
-      </h1>
-      <p class="start-subtitle">Для всей семьи</p>
-      <div class="start-stats">
-        <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--points" style="--sprite-size:1.4em"></span><span id="startScoreValue">0</span></span><span class="start-stat__label">Ягоды</span></div>
-        <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--bogatstvo" style="--sprite-size:1.4em"></span><span id="startMaxLevelValue">1</span></span><span class="start-stat__label">Макс. Ур.</span></div>
-      </div>
-      <div class="start-right">
-        <button class="start-play-btn" id="startPlayBtn" type="button">
-          <span class="start-play-icon" aria-hidden="true">▶</span>
-          <span>Играть</span>
-        </button>
-        <button class="start-help-btn" id="startCategoriesBtn" type="button">
-          <span class="sprite sprite--map" style="--sprite-size:1.1em"></span>
-          Категории
-        </button>
-        <button class="start-help-btn" id="startHelpBtn" type="button">
-          <span class="sprite sprite--help" style="--sprite-size:1.1em"></span>
-          Как играть?
-        </button>
-        <div class="start-icons" role="group" aria-label="Настройки">
-          <button class="start-icon" id="startSoundBtn" type="button" aria-label="Звук" title="Звук">
-            <span class="sprite sprite--soundon" style="--sprite-size:1.6em"></span>
-          </button>
-          <button class="start-icon" id="startThemeBtn" type="button" aria-label="Тема" title="Тема">
-            <span class="sprite sprite--palitra" style="--sprite-size:1.6em"></span>
-          </button>
-          <button class="start-icon" id="startAchBtn" type="button" aria-label="Достижения" title="Достижения">
-            <span class="sprite sprite--cup" style="--sprite-size:1.6em"></span>
-          </button>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const startScreen = document.getElementById('startScreen');
+        if (startScreen) {
+            startScreen.classList.add('loaded'); // или просто opacity: 1
+            startScreen.style.opacity = '1';
+        }
+    });
+</script>
+    <!-- ====== ЧАСТИЦЫ ФОНА ====== -->
+<div class="particles-container" id="particlesContainer"></div>
+    <!-- ====== НАЧАЛЬНЫЙ ЭКРАН ====== -->
+<div id="startScreen" class="start-screen">
+    <div class="start-screen__content">
+        <!-- Логотип -->
+        <div class="start-screen__logo">
+            <div class="start-screen__icon">🧩</div>
+            <h1 class="start-screen__title">Словарекс</h1>
+            <p class="start-screen__subtitle">Составь слова из букв</p>
         </div>
-      </div>
-    </div>
-  </div>
-  <div class="app-container">
-    <div id="menuScreen" class="screen hidden">
-      <div class="menu-score-row">
-        <div class="menu-score"><span class="sprite sprite--points"></span> <span id="totalScoreValue">0</span></div>
-        <button class="back-btn" id="menuRulesBtn" aria-label="Как играть" title="Как играть"><span class="sprite sprite--help"></span></button>
-        <button class="icon-btn" id="progressMapBtn" aria-label="Карта" title="Карта"><span class="sprite sprite--map"></span></button>
-        <button class="icon-btn" id="menuAchievementsBtn" aria-label="Достижения" title="Достижения"><span class="sprite sprite--cup"></span></button>
- <button class="icon-btn" id="menuHomeBtn" aria-label="Главное меню" title="Главное меню"><span class="sprite sprite--home"></span></button>
-      </div>
-<div class="daily-row">
-  <div class="daily-col">
-    <div class="daily-streak" id="dailyStreakLabel" style="display:none"></div>
-    <button class="daily-btn daily-btn--active" id="dailyChallengeBtn">
-      <span class="sprite sprite--i2-gift" style="--sprite-size:1.3em"></span>
-      Вызов дня
-    </button>
-  </div>
-  <button class="daily-btn daily-btn--quests" id="dailyQuestsBtn">
-    <span class="sprite sprite--i2-hint" style="--sprite-size:1.3em"></span>
-    Квесты дня
-  </button>
+<div class="start-screen__total-score" id="totalScoreDisplay">
+    💎 0
 </div>
-<div class="next-cat" id="nextCatProgress" style="display:none"></div>
-      <div class="categories-grid" id="categoriesGrid"></div>
-      <div class="menu-bottom">
-        <button class="icon-btn" id="menuThemeBtn" aria-label="Тема оформления" title="Тема"><span class="sprite sprite--palitra"></span></button>
-        <button class="icon-btn" id="menuSoundBtn" aria-label="Звук" title="Звук"><span class="sprite sprite--soundon"></span></button>
-        <button class="icon-btn" id="otherGamesBtn" aria-label="Другие игры" title="Другие игры"><span class="sprite sprite--othergames"></span></button>
-      </div>
-    </div>
-    <div id="gameScreen" class="screen hidden">
-      <div class="game-header">
-        <button class="back-btn" id="backBtn" aria-label="Назад" title="Назад">←</button>
-        <div class="game-score"><span class="sprite sprite--points"></span> <span id="gameScoreValue">0</span></div>
-        <div class="game-header-actions">
-          <button class="back-btn" id="gameMapBtn" aria-label="Карта" title="Карта"><span class="sprite sprite--map"></span></button>
-          <button class="back-btn" id="gameRulesBtn" aria-label="Как играть" title="Как играть"><span class="sprite sprite--help"></span></button>
-          <button class="back-btn" id="soundBtn" aria-label="Звук" title="Звук"><span class="sprite sprite--soundon"></span></button>
+        <!-- Основные кнопки -->
+        <div class="start-screen__buttons">
+            <button class="start-screen__btn start-screen__btn--play" id="startPlayBtn">
+                🚀 Начать игру
+            </button>
+            <button class="start-screen__btn start-screen__btn--rules" id="startRulesBtn">
+                📖 Как играть
+            </button>
         </div>
-      </div>
-<div class="category-label" id="categoryLabel">
-  <span id="categoryLabelText"></span>
-  <span class="bonus-counter" id="bonusCounter" style="display:none"></span>
+
+        <!-- Нижняя панель -->
+        <div class="start-screen__bottom">
+            <button class="start-screen__icon-btn" id="startThemeBtn" title="Сменить тему">🎨</button>
+            <button class="start-screen__icon-btn" id="startAchievementsBtn" title="Достижения">🏆</button>
+               <button class="start-screen__icon-btn" id="startGalaxyBtn" title="Галактика">🌌</button> 
+               <button class="start-screen__icon-btn" id="startMapBtn" title="Карта пути">🗺️</button>
+            <button class="start-screen__icon-btn" id="startShareBtn" title="Пригласить друзей">👥</button>
+            <button class="start-screen__icon-btn" id="startSoundBtn" title="Звук">🔊</button>
+            <button class="start-screen__icon-btn" id="startOtherGamesBtn" title="Другие игры">🕹️</button>
+        </div>
+
+        <div class="start-screen__footer">
+            <span>Сложи слово — прокачай мозг!</span>
+        </div>
+    </div>
 </div>
-      <div class="riddle-text" id="riddleText"></div>
-      <div class="answer-slots" id="answerSlots"></div>
-      <div class="hints-row">
-        <button class="hint-btn" id="hintFirstBtn"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Первая буква</button>
-        <button class="hint-btn" id="hintRemoveBtn"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Убрать лишнюю</button>
-      </div>
-      <div class="letters-pool" id="lettersPool"></div>
-      <div class="controls-row">
-        <button class="backspace-btn" id="shuffleBtn" title="Перемешать"><span class="sprite sprite--i2-refresh" style="--sprite-size:1.4em"></span></button>
-        <button class="backspace-btn" id="backspaceBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1.4em"></span></button>
-        <button class="submit-btn" id="submitBtn" disabled><span class="sprite sprite--i2-check" style="--sprite-size:1.5em"></span> Проверка</button>
-      </div>
+<!-- ====== МОДАЛКА ГАЛАКТИКИ ====== -->
+<div id="galaxyModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--galaxy">
+        <button class="modal-overlay__close" id="galaxyModalClose">✕</button>
+        <div id="galaxyModalBody">
+            <!-- Содержимое будет генерироваться JS -->
+        </div>
     </div>
-  </div>
-  <div class="modal-overlay" id="rulesModal">
-    <div class="modal-content">
-      <button class="modal-close" id="rulesCloseBtn">✕</button>
-      <h2><span class="sprite sprite--help" style="--sprite-size:1.5em"></span> Как играть</h2>
-      <div class="rules-list">
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-think" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Прочитайте загадку</div><div class="rule__text">Сверху дана народная загадка. Отгадайте, о чём она.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Соберите слово из букв</div><div class="rule__text">Рядом перемешаны 12 букв: буквы ответа и несколько лишних. Нажимайте на буквы по порядку.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Используйте подсказки</div><div class="rule__text">«Первая буква» — откроет первую букву. «Убрать лишнюю» — удалит одну лишнюю букву.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Подсказка за рекламу</div><div class="rule__text">Каждая подсказка активируется после просмотра короткой рекламы до конца.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Закрытые категории</div><div class="rule__text">Категории открываются за Ягоды или за рекламу.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--points" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Ягоды</div><div class="rule__text">+1 ягода за каждую правильно решённую загадку. Каждая 15-я загадка даёт ×2 ягод!</div></div></div>
-      </div>
-      <button class="modal-btn modal-btn--confirm" id="rulesStartBtn" style="width:100%"><span class="sprite sprite--i2-check" style="--sprite-size:1em"></span> Понятно!</button>
-      <button class="modal-btn modal-btn--cancel" id="tutorialStartBtn" style="width:100%;margin-top:10px"><span class="sprite sprite--i2-corona" style="--sprite-size:1em"></span> Обучение</button>
+</div>
+<div id="otherGamesModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--other-games">
+        <button class="modal-overlay__close" id="otherGamesModalClose">✕</button>
+        <h2>🕹️ Другие игры</h2>
+        <div class="other-games-list" id="otherGamesList"></div>
+           </div>
+</div>
+<!-- ====== МОДАЛКА ЕЖЕДНЕВНОГО БОНУСА ====== -->
+<div id="bonusModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--bonus">
+        <h2>🎁 Ежедневный бонус!</h2>
+        <div style="text-align:center; padding: 8px 0 4px;">
+            <div style="font-size: 48px; margin-bottom: 8px;">🎁</div>
+            <p style="font-size: 18px; font-weight: 600; color: var(--theme-text, #1f2937);">
+                Посмотреть рекламу и получить +5 слов к прогрессу?
+            </p>
+            <p style="font-size: 14px; color: var(--theme-muted, #6b7280); margin-top: 4px;">
+                Бонус доступен один раз в день
+            </p>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 16px; justify-content: center;">
+            <button class="bonus-modal__btn bonus-modal__btn--cancel" onclick="closeBonusModal()">
+                ❌Нет, спасибо
+            </button>
+            <button class="bonus-modal__btn bonus-modal__btn--confirm" onclick="claimDailyBonus()">
+                📺Взять бонус
+            </button>
+        </div>
     </div>
-  </div>
-  <div class="modal-overlay" id="dailyQuestsModal">
-  <div class="modal-content">
-    <button class="modal-close" id="dailyQuestsModalClose">✕</button>
-    <h2><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Квесты дня</h2>
-    <div class="daily-quests-list" id="dailyQuestsList"></div>
-    <button class="modal-btn modal-btn--confirm" id="dailyQuestsModalBtn" style="width:100%;margin-top:16px">Закрыть</button>
+</div>
+<!-- ====== МОДАЛКА СПИСКА СВИТКОВ ====== -->
+<div id="scrollsModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--scrolls">
+        <button class="modal-overlay__close" id="scrollsModalClose">✕</button>
+        <h2>📜 Свитки мудрости</h2>
+        <div class="scrolls-grid" id="scrollsGrid">
+            <!-- Список свитков будет сгенерирован JS -->
+        </div>
+        <div id="scrollsPagination"></div>
+        <button class="modal-overlay__start-btn" id="scrollsModalBtn">✨ Закрыть</button>
+    </div>
+</div>
+
+<!-- ====== МОДАЛКА ТЕКСТА СВИТКА ====== -->
+<div id="scrollTextModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--scroll-text">
+        <button class="modal-overlay__close" id="scrollTextModalClose">✕</button>
+        <div class="scroll-text-content" id="scrollTextContent">
+            <div class="scroll-text-icon">📜</div>
+            <h3 id="scrollTextTitle">Свиток мудрости</h3>
+            <p id="scrollTextBody">Текст свитка</p>
+            <button class="modal-overlay__start-btn" id="scrollTextModalBtn">✨ Прочитано</button>
+        </div>
+    </div>
+</div>
+<!-- ====== МОДАЛКА ПОДТВЕРЖДЕНИЯ ПЕРЕЗАПУСКА ====== -->
+<div id="restartModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--restart">
+        <h2>🔄 Начать заново?</h2>
+        <p style="text-align:center; color: var(--theme-muted, #6b7280); font-size:16px; margin-bottom:24px;">
+            Все очки этого уровня будут потеряны
+        </p>
+        <div class="restart-modal__buttons">
+            <button class="restart-modal__btn restart-modal__btn--cancel" id="restartModalCancel">
+                ❌ Отмена
+            </button>
+            <button class="restart-modal__btn restart-modal__btn--confirm" id="restartModalConfirm">
+                ✅ Начать заново
+            </button>
+        </div>
+    </div>
+</div>
+<!-- ====== МОДАЛКА "КАК ИГРАТЬ" ====== -->
+<div id="rulesModal" class="modal-overlay">
+    <div class="modal-overlay__content">
+        <button class="modal-overlay__close" id="rulesModalClose">✕</button>
+        <h2>📖 Как играть</h2>
+        <div class="modal-overlay__body">
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">📝</span>
+                <div>
+                    <strong>Составляйте слова</strong>
+                    <p>Из букв базового слова. Буквы можно использовать 1 раз.</p>
+                </div>
+            </div>
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">⏱️</span>
+                <div>
+                    <strong>Следите за временем</strong>
+                    <p>На уровень даётся 2 минуты. Каждое найденное слово добавляет время.</p>
+                </div>
+            </div>
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">🎯</span>
+                <div>
+                    <strong>Проходите уровни</strong>
+                    <p>Найдите достаточно слов, чтобы перейти на следующий уровень. </p>
+                </div>
+            </div>
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">💡</span>
+                <div>
+                    <strong>Используйте подсказки</strong>
+                    <p>У вас есть подсказки. Используйте их, когда застряли.</p>
+                </div>
+            </div>
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">🏆</span>
+                <div>
+                    <strong>Соревнуйтесь</strong>
+                    <p>Набирайте очки, проходите уровни и соберите все достижения!</p>
+                </div>
+            </div>
+ <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">💎</span>
+                <div>
+                    <strong>Копите алмазы</strong>
+                    <p>Общие очки за всё время. Они не сбрасываются и накапливаются с каждым новым уровнем.</p>
+                </div>
+            </div>
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">⭐</span>
+                <div>
+                    <strong>Зажигайте звёзды</strong>
+                    <p>Каждые 50 найденных слов зажигают новую звезду в галактике. Чем больше звёзд — тем больше свитков!</p>
+                </div>
+            </div>
+            <div class="modal-overlay__rule">
+                <span class="modal-overlay__emoji">📜</span>
+                <div>
+                    <strong>Собирайте свитки</strong>
+                    <p>Каждые 5 звёзд открывают древний свиток Мудрости. Собери все 400 свитков и стань Хранителем Мудрости!</p>
+                </div>
+            </div>
+
+            
+        </div>
+        <button class="modal-overlay__start-btn" id="rulesModalStartBtn">🚀 Начать играть</button>
+    </div>
+</div>
+                                            <!-- ====== МОДАЛКА ВЫБОРА ТЕМЫ ====== -->
+                                            <div id="themeModal" class="modal-overlay">
+                                                <div class="modal-overlay__content modal-overlay__content--theme">
+                                                    <button class="modal-overlay__close" id="themeModalClose">✕</button>
+                                                    <h2>🎨 Выберите тему</h2>
+                                                    <div class="theme-list">
+                                                        <button class="theme-item" data-theme="light">
+                                                            <span class="theme-item__circle" style="background:#f5f5f5; border:2px solid #ddd;"></span>
+                                                            <span class="theme-item__name">Светлая</span>
+                                                            <span class="theme-item__check">✓</span>
+                                                        </button>
+                                                        <button class="theme-item" data-theme="dark">
+                                                            <span class="theme-item__circle" style="background:#1a1a2e; border:2px solid #333;"></span>
+                                                            <span class="theme-item__name">Тёмная</span>
+                                                            <span class="theme-item__check">✓</span>
+                                                        </button>
+                                                        <button class="theme-item" data-theme="blue">
+                                                            <span class="theme-item__circle" style="background:#4a9eff ; border:2px solid #4a9eff;"></span>
+                                                            <span class="theme-item__name">Голубая</span>
+                                                            <span class="theme-item__check">✓</span>
+                                                        </button>
+                                                        <button class="theme-item" data-theme="green">
+                                                            <span class="theme-item__circle" style="background:#43a047 ; border:2px solid #43a047;"></span>
+                                                            <span class="theme-item__name">Зелёная</span>
+                                                            <span class="theme-item__check">✓</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="theme-modal__footer">
+                                                        <span class="theme-current" id="themeCurrent">Текущая: Светлая</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+   
+   <div class="game-container" style="display:none;">
+        <!-- Хедер -->
+        <div class="game-header">
+            <div class="stats">
+                <div class="stat-card stat-level">
+                    <span class="stat-label">Уровень</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat-card stat-score">
+                    <span class="stat-label">Очки</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-card stat-time">
+                    <span class="stat-label">Время</span>
+                    <span class="stat-value" id="timer">02:00</span>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn" id="hintBtn" title="Подсказка">💡 <span id="hintCount">5</span></button>
+                <button class="action-btn" id="soundBtn" title="Звук">🔊</button>
+        <button class="action-btn" id="gameMapBtn" title="Карта пути">🗺️</button>
+                <button class="action-btn" id="restartBtn" title="Начать заново">🔄</button>
+                    <button class="action-btn" id="menuBtn" title="В меню">🏠</button> 
+            </div>
+        </div>
+
+        <!-- Основное слово -->
+        <div class="base-word-section">
+            <div class="base-word-label">📖 Базовое слово</div>
+            <div class="base-word" id="baseWord">ЗАГРУЗКА</div>
+        </div>
+
+        <!-- Буквы (плитки) -->
+        <div class="letters-grid" id="lettersGrid"></div>
+
+        <!-- Текущее составляемое слово -->
+        <div class="current-word-section">
+            <div class="current-word-label">✍️ Ваше слово</div>
+            <div class="current-word" id="currentWord">
+                <span class="placeholder">Нажмите на буквы...</span>
+            </div>
+        </div>
+
+        <!-- Панель управления -->
+        <div class="control-panel">
+       <button class="control-btn" id="submitBtn">✅ Отправить</button><button class="control-btn" id="backspaceBtn">⌫ Удалить</button><button class="control-btn" id="clearBtn">🗑️ Очистить</button><button class="control-btn" id="shuffleBtn">🎲 Перемешать</button>
+        </div>
+<!-- ПРАВАЯ КОЛОНКА (ПК) -->
+<div class="right-column">
+    <!-- Прогресс-бар -->
+    <div class="progress-section">
+        <div class="progress-label">
+            <span>📊 Прогресс уровня</span>
+            <span id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <!-- Найденные слова -->
+    <div class="found-section">
+        <div class="found-header">
+            <span>🏆 Найденные слова</span>
+            <span class="bonus-badge" id="bonusCount">Бонус: 0</span>
+        </div>
+        <div class="found-words" id="foundWords">
+            <div class="empty-message">Слова появятся здесь...</div>
+        </div>
+    </div>
+
+    <!-- Кнопка след. уровня -->
+    <button class="next-level-btn" id="nextLevelBtn" disabled>🔒 Следующий уровень</button>
+</div>
+        
+    </div>
+<!-- ====== МОДАЛКА ПОДТВЕРЖДЕНИЯ ВЫХОДА В МЕНЮ ====== -->
+<div id="exitModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--exit">
+        <h2>🏠 Выйти в меню?</h2>
+        <p style="text-align:center; color: var(--theme-muted, #6b7280); font-size:16px; margin-bottom:24px;">
+            Весь прогресс текущего уровня будет потерян.
+        </p>
+        <div class="exit-modal__buttons">
+            <button class="exit-modal__btn exit-modal__btn--cancel" id="exitModalCancel">
+                ❌ Отмена
+            </button>
+            <button class="exit-modal__btn exit-modal__btn--confirm" id="exitModalConfirm">
+                ✅ Меню
+            </button>
+        </div>
+    </div>
+</div>
+    <!-- Модалка завершения -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>🎉 Уровень пройден!</h2>
+            <div class="modal-stats" id="modalStats"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-next" id="modalNextBtn">➡️ Следующий уровень</button>
+                <button class="modal-btn modal-restart" id="modalRestartBtn">🔄 Начать заново</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Тост-уведомления -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ====== МОДАЛКА ДОСТИЖЕНИЯ ====== -->
+<div id="achievementModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--achievement">
+        <div class="achievement-popup">
+            <div class="achievement-popup__icon" id="achievementIcon">🏆</div>
+            <h2 class="achievement-popup__title">🎉 Достижение получено!</h2>
+            <div class="achievement-popup__name" id="achievementName">Новое достижение</div>
+            <div class="achievement-popup__desc" id="achievementDesc">Описание</div>
+            <button class="achievement-popup__btn" onclick="closeAchievementPopup()">✅ Отлично!</button>
+        </div>
+    </div>
+</div>
+
+<!-- ====== МОДАЛКА ПОДСКАЗОК С РЕКЛАМОЙ ====== -->
+<div id="hintAdModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--hint-ad">
+        <h2>💡 Подсказки кончились!</h2>
+        <div class="hint-ad-icon">📺</div>
+        <div class="hint-ad-title">Посмотрите рекламу и получите <strong>3 подсказки</strong>!</div>
+        <div class="hint-ad-subtitle">Если реклама недоступна, вы всё равно получите 1 подсказку</div>
+        <div class="hint-ad-modal__buttons">
+            <button class="hint-ad-modal__btn hint-ad-modal__btn--cancel" onclick="closeHintAdModal()">
+                ❌ Отмена
+            </button>
+            <button class="hint-ad-modal__btn hint-ad-modal__btn--confirm" onclick="getHintsViaAd()">
+                🎁 Подсказки
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ====== МОДАЛКА ЗАВЕРШЕНИЯ ИГРЫ (ВРЕМЯ ВЫШЛО) ====== -->
+<div id="gameOverModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--gameover">
+        <div class="gameover-icon">⏰</div>
+        <h2>Время вышло!</h2>
+        <p class="gameover-text">Игра окончена. Но впереди ещё много интересных слов!</p>
+        <div class="gameover-stats" id="gameoverStats">
+            <!-- Статистика будет заполняться JS -->
+        </div>
+        <div class="gameover-buttons">
+            <button class="gameover-btn gameover-btn--menu" onclick="gameOverToMenu()">
+                🏠 Меню
+            </button>
+            <button class="gameover-btn gameover-btn--restart" onclick="gameOverRestart()">
+                🔄 Новая игра
+            </button>
+            <button class="gameover-btn gameover-btn--continue" onclick="gameOverContinueWithAd()">
+                📺 +2 мин
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ====== МОДАЛКА СПИСКА ДОСТИЖЕНИЙ ====== -->
+<div id="achievementsModal" class="modal-overlay">
+    <div class="modal-overlay__content modal-overlay__content--achievements">
+        <button class="modal-overlay__close" id="achievementsModalClose">✕</button>
+        <h2>🏆 Достижения</h2>
+        <div class="achievements-grid" id="achievementsGrid">
+            <!-- Список достижений будет сгенерирован JS -->
+        </div>
+        <button class="modal-overlay__start-btn" id="achievementsModalBtn">📊 Закрыть</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="progressMapModal">
+  <div class="modal-overlay__content modal-overlay__content--map">
+    <button class="modal-overlay__close" id="progressMapClose">✕</button>
+    <h2>🗺️ Ваш путь</h2>
+    <div class="map-wrap">
+      <img src="map.jpg" class="map-img" alt="">
+      <img src="player.png" class="map-player" id="mapPlayer" alt="">
+    </div>
   </div>
 </div>
-  <div class="modal-overlay" id="themeModal">
-    <div class="modal-content">
-      <button class="modal-close" id="themeCloseBtn">✕</button>
-      <h2><span class="sprite sprite--palitra" style="--sprite-size:1.5em"></span> Тема оформления</h2>
-      <div class="theme-list">
-        <button class="theme-item" data-theme="light"><span class="theme-item__circle" style="background:#f5f5f5;border:2px solid #ddd"></span><span class="theme-item__name">Светлая</span><span class="theme-item__check">✓</span></button>
-        <button class="theme-item" data-theme="dark"><span class="theme-item__circle" style="background:#1a1a2e;border:2px solid #333"></span><span class="theme-item__name">Тёмная</span><span class="theme-item__check">✓</span></button>
-        <button class="theme-item" data-theme="blue"><span class="theme-item__circle" style="background:#4a9eff;border:2px solid #4a9eff"></span><span class="theme-item__name">Голубая</span><span class="theme-item__check">✓</span></button>
-        <button class="theme-item" data-theme="green"><span class="theme-item__circle" style="background:#43a047;border:2px solid #43a047"></span><span class="theme-item__name">Зелёная</span><span class="theme-item__check">✓</span></button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-overlay" id="hintAdModal">
-    <div class="modal-content">
-      <h2><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Подсказка</h2>
-      <div style="margin:8px 0"><span class="sprite sprite--i2-tv" style="--sprite-size:3.5em"></span></div>
-      <p>Посмотрите короткую рекламу, чтобы получить подсказку</p>
-      <div class="modal-buttons">
-        <button class="modal-btn modal-btn--cancel" id="hintAdCancelBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1em"></span> Отмена</button>
-        <button class="modal-btn modal-btn--confirm" id="hintAdConfirmBtn"> Смотреть <span class="sprite sprite--i2-tv" style="--sprite-size:1em"></span></button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-overlay" id="unlockCategoryModal">
-    <div class="modal-content">
-      <button class="modal-close" id="unlockModalClose">✕</button>
-      <h2 id="unlockModalTitle"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span> Категория закрыта</h2>
-      <div style="margin:8px 0"><span class="sprite sprite--i2-gift" style="--sprite-size:3.5em"></span></div>
-      <p id="unlockModalText">...</p>
-      <div class="modal-buttons" style="flex-direction:column;gap:8px;">
-        <button class="modal-btn modal-btn--confirm" id="unlockBuyBtn" style="display:none"></button>
-        <button class="modal-btn modal-btn--confirm" id="unlockConfirmBtn"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span>Смотреть (24ч)</button>
-        <button class="modal-btn modal-btn--cancel" id="unlockCancelBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1.5em"></span>Отмена</button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-overlay" id="otherGamesModal">
-    <div class="modal-content modal-content--games">
-      <button class="modal-close" id="otherGamesModalClose">✕</button>
-      <h2><span class="sprite sprite--othergames" style="--sprite-size:2.4em"></span> Другие игры</h2>
-      <div class="games-grid" id="otherGamesList"></div>
-      <button class="modal-btn modal-btn--confirm" id="otherGamesModalBtn" style="width:100%;margin-top:16px">Закрыть</button>
-    </div>
-  </div>
-  <div class="modal-overlay" id="achievementsModal">
-    <div class="modal-content">
-      <button class="modal-close" id="achievementsModalClose">✕</button>
-      <h2><span class="sprite sprite--cup" style="--sprite-size:1.5em"></span> Достижения</h2>
-<p id="achievementsHeader" style="font-weight:700;color:var(--primary)"></p>
-      <div class="achievements-list" id="achievementsList"></div>
-      <button class="modal-btn modal-btn--confirm" id="achievementsModalBtn" style="width:100%;margin-top:16px">Закрыть</button>
-    </div>
-  </div>
-  <div class="modal-overlay" id="progressMapModal">
-    <div class="modal-content modal-content--map">
-      <button class="modal-close" id="progressMapClose">✕</button>
-      <h2><span class="sprite sprite--map" style="--sprite-size:1.5em"></span> Твой путь</h2>
-      <div class="map-wrap">
-        <img src="map.jpg" class="map-img" alt="">
-        <div class="map-player" id="mapPlayer" aria-hidden="true"></div>
-      </div>
-    </div>
-  </div>
-  <div class="toast" id="toast"></div>
-    <div class="level-overlay" id="levelOverlay"><div class="level-overlay__box" id="levelOverlayBox"></div></div>
-      <script src="game.min.js"></script>
+
+<script>
+    // Проверяем, доступен ли VK Bridge
+    (function() {
+        if (typeof vkBridge === 'undefined') {
+            console.log('ℹ️ VK Bridge не найден');
+            return;
+        }
+        
+        console.log('✅ VK Bridge найден');
+    })();
+</script>
+<script>
+    // ============================================================
+    // Скрытие VK-специфичных элементов для платформы OK
+    // Работает независимо от порядка загрузки и CSS-переопределений
+    // ============================================================
+    (function () {
+        // Определяем платформу: сначала из __PLATFORM, потом fallback на URL
+        function detectIsOK() {
+            if (window.__PLATFORM && typeof window.__PLATFORM.isOK === 'boolean') {
+                return window.__PLATFORM.isOK;
+            }
+            // Fallback — читаем URL напрямую
+            const params = new URLSearchParams(window.location.search);
+            return params.get('vk_client') === 'ok';
+        }
+        
+        function hideOKOnlyElements() {
+            const isOK = detectIsOK();
+            console.log('🔍 Скрытие VK-кнопок. isOK =', isOK);
+            
+            if (!isOK) {
+                console.log('ℹ️ Платформа не OK — кнопки «Поделиться» остаются видимыми');
+                return;
+            }
+            
+            const ids = ['startShareBtn'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    // setProperty с 'important' — побеждает даже CSS с !important
+                    el.style.setProperty('display', 'none', 'important');
+                    console.log(`✅ Скрыт элемент #${id} для OK`);
+                } else {
+                    console.warn(`⚠️ Элемент #${id} не найден в DOM`);
+                }
+            });
+        }
+        
+        // Если DOM ещё парсится — ждём; если уже готов — запускаем сразу
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hideOKOnlyElements);
+        } else {
+            hideOKOnlyElements();
+        }
+        
+        // Дополнительная страховка — если что-то отрисуется позже
+        setTimeout(hideOKOnlyElements, 500);
+    })();
+</script>
+    <script src="game.min.js"></script>
 </body>
 </html>
