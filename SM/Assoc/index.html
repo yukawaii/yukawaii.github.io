@@ -82,6 +82,11 @@
           <span class="sprite sprite--map" style="--sprite-size:1.1em"></span>
           Категории
         </button>
+                <button class="start-help-btn" id="startPlayerBtn" type="button">
+          <span class="sprite sprite--player" style="--sprite-size:1.1em"></span>
+          Игрок
+        </button>
+
         <button class="start-help-btn" id="startHelpBtn" type="button">
           <span class="sprite sprite--help" style="--sprite-size:1.1em"></span>
           Как играть?
@@ -105,7 +110,7 @@
       <div class="menu-score-row">
         <div class="menu-score"><span class="sprite sprite--points"></span> <span id="totalScoreValue">0</span></div>
         <button class="back-btn" id="menuRulesBtn" aria-label="Как играть" title="Как играть"><span class="sprite sprite--help"></span></button>
-        <button class="icon-btn" id="progressMapBtn" aria-label="Карта" style="display:none" title="Карта"><span class="sprite sprite--map"></span></button>
+        <button class="icon-btn" id="progressMapBtn" aria-label="Карта"  title="Карта"><span class="sprite sprite--map"></span></button>
         <button class="icon-btn" id="menuAchievementsBtn" aria-label="Достижения" title="Достижения"><span class="sprite sprite--cup"></span></button>
  <button class="icon-btn" id="menuHomeBtn" aria-label="Главное меню" title="Главное меню"><span class="sprite sprite--home"></span></button>
       </div>
@@ -135,7 +140,7 @@
         <button class="back-btn" id="backBtn" aria-label="Назад" title="Назад">←</button>
         <div class="game-score"><span class="sprite sprite--points"></span> <span id="gameScoreValue">0</span></div>
         <div class="game-header-actions">
-          <button class="back-btn" id="gameMapBtn" aria-label="Карта" title="Карта"  style="display:none"><span class="sprite sprite--map"></span></button>
+          <button class="back-btn" id="gameMapBtn" aria-label="Карта" title="Карта" ><span class="sprite sprite--map"></span></button>
           <button class="back-btn" id="gameRulesBtn" aria-label="Как играть" title="Как играть"><span class="sprite sprite--help"></span></button>
           <button class="back-btn" id="soundBtn" aria-label="Звук" title="Звук"><span class="sprite sprite--soundon"></span></button>
         </div>
@@ -165,7 +170,7 @@
       <div class="rules-list">
     <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-think" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Изучите ассоциации</div><div class="rule__text">Сверху открыты 3 слова-подсказки. Поймите, какое слово их объединяет.</div></div></div>
         <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">4-я ассоциация за рекламу</div><div class="rule__text">Если сложно отгадать, нажмите на закрытую 4-ю карточку и посмотрите короткую рекламу.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Соберите слово из букв</div><div class="rule__text">Снизу перемешаны 12 букв: буквы ответа и несколько лишних. Нажимайте на буквы по порядку.</div></div></div>
+        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Соберите слово из букв</div><div class="rule__text">Снизу перемешаны буквы: буквы ответа и несколько лишних. Нажимайте на буквы по порядку.</div></div></div>
          <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Подсказка за рекламу</div><div class="rule__text">Каждая подсказка активируется после просмотра короткой рекламы до конца.</div></div></div>
         <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Закрытые категории</div><div class="rule__text">Категории открываются за Ягоды или за рекламу.</div></div></div>
         <div class="rule"><span class="rule__icon"><span class="sprite sprite--points" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Ягоды</div><div class="rule__text">+1 ягода за каждую правильно решённую ассоциацию. Каждая 15-я ассоциация даёт ×2 ягод!</div></div></div>
@@ -239,12 +244,47 @@
     <div class="modal-content modal-content--map">
       <button class="modal-close" id="progressMapClose">✕</button>
       <h2><span class="sprite sprite--map" style="--sprite-size:1.5em"></span> Твой путь</h2>
+         <div class="map-cycle-label" id="mapCycleLabel">Ранг 1 · 0 / 100 ассоциаций</div>
       <div class="map-wrap">
+       
         <img src="map.jpg" class="map-img" alt="">
         <div class="map-player" id="mapPlayer" aria-hidden="true"></div>
       </div>
     </div>
   </div>
+  <div class="modal-overlay" id="playerModal">
+    <div class="modal-content player-modal">
+        <button class="modal-close" id="playerModalClose" type="button">&times;</button>
+        <h2>Профиль игрока</h2>
+        <div class="player-card__top">
+<div class="player-card__avatar" aria-hidden="true">
+    <span class="sprite sprite--cat" style="--sprite-size:48px"></span>
+</div>
+
+           <div class="player-card__info">
+    <div class="player-card__rank-row">
+        <div class="player-card__rank" id="playerRankTitle">Ранг 1</div>
+        <span class="player-card__max-badge" id="playerRankMaxBadge" hidden>Макс.</span>
+    </div>
+    <div class="player-card__title" id="playerTitleName">Новичок</div>
+</div>
+        </div>
+        <div class="player-progress">
+            <div class="player-progress__head">
+                <span>До следующего ранга</span>
+                <span id="playerProgressText">0 / 100</span>
+            </div>
+            <div class="player-progress__bar">
+                <div class="player-progress__fill" id="playerProgressFill" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="player-stats-list" id="playerStatsList"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn--confirm" id="playerModalOk" type="button">Отлично</button>
+        </div>
+    </div>
+</div>
+
   <div class="toast" id="toast"></div>
     <div class="level-overlay" id="levelOverlay"><div class="level-overlay__box" id="levelOverlayBox"></div></div>
       <script src="game.min.js"></script>
