@@ -159,7 +159,10 @@
     <div class="start-screen__content">
         <!-- Логотип -->
         <div class="start-screen__logo">
-            <div class="start-screen__icon">🧩</div>
+            <div class="start-screen__icon">
+                <img src="logo.png" alt="Словарекс">
+            </div>
+
             <h1 class="start-screen__title">Словарекс</h1>
             <p class="start-screen__subtitle">Составь слова из букв</p>
         </div>
@@ -167,25 +170,44 @@
     💎 0
 </div>
         <!-- Основные кнопки -->
+        <!-- Основные кнопки -->
         <div class="start-screen__buttons">
             <button class="start-screen__btn start-screen__btn--play" id="startPlayBtn">
                 🚀 Начать игру
             </button>
+ <button class="start-screen__btn start-screen__btn--rules" id="startPlayerBtn">
+    <img class="btn-icon-inline" src="player.png" alt=""> Игрок
+</button>
             <button class="start-screen__btn start-screen__btn--rules" id="startRulesBtn">
-                📖 Как играть
+                <img class="btn-icon-inline" src="help.png" alt=""> Как играть
             </button>
         </div>
 
         <!-- Нижняя панель -->
-        <div class="start-screen__bottom">
-            <button class="start-screen__icon-btn" id="startThemeBtn" title="Сменить тему">🎨</button>
-            <button class="start-screen__icon-btn" id="startAchievementsBtn" title="Достижения">🏆</button>
-               <button class="start-screen__icon-btn" id="startGalaxyBtn" title="Галактика">🌌</button> 
-               <button class="start-screen__icon-btn" id="startMapBtn" title="Карта пути">🗺️</button>
-            <button class="start-screen__icon-btn" id="startShareBtn" title="Пригласить друзей">👥</button>
-            <button class="start-screen__icon-btn" id="startSoundBtn" title="Звук">🔊</button>
-            <button class="start-screen__icon-btn" id="startOtherGamesBtn" title="Другие игры">🕹️</button>
-        </div>
+<div class="start-screen__bottom">
+    <button class="start-screen__icon-btn start-screen__icon-btn--img" id="startThemeBtn" title="Сменить тему">
+        <img src="palitra.png" alt="Сменить тему">
+    </button>
+    <button class="start-screen__icon-btn start-screen__icon-btn--img" id="startAchievementsBtn" title="Достижения">
+        <img src="cup.png" alt="Достижения">
+    </button>
+    <button class="start-screen__icon-btn start-screen__icon-btn--img" id="startGalaxyBtn" title="Галактика">
+        <img src="cloud.png" alt="Галактика">
+    </button> 
+    <button class="start-screen__icon-btn start-screen__icon-btn--img" id="startMapBtn" title="Карта пути">
+        <img src="map.png" alt="Карта пути">
+    </button>
+    <button class="start-screen__icon-btn start-screen__icon-btn--img" id="startShareBtn" title="Пригласить друзей">
+        <img src="family.png" alt="Пригласить друзей">
+    </button>
+    <button class="start-screen__icon-btn start-screen__icon-btn--img" id="startSoundBtn" title="Звук">
+        <img src="soundon.png" alt="Звук">
+    </button>
+<button class="start-screen__icon-btn start-screen__icon-btn--img" id="startOtherGamesBtn" title="Другие игры">
+    <img src="othergames.png" alt="Другие игры">
+</button>
+
+</div>
 
         <div class="start-screen__footer">
             <span>Сложи слово — прокачай мозг!</span>
@@ -204,16 +226,17 @@
 <div id="otherGamesModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--other-games">
         <button class="modal-overlay__close" id="otherGamesModalClose">✕</button>
-        <h2>🕹️ Другие игры</h2>
+<h2><img class="modal-title-icon" src="othergames.png" alt=""> Другие игры</h2>
         <div class="other-games-list" id="otherGamesList"></div>
            </div>
 </div>
 <!-- ====== МОДАЛКА ЕЖЕДНЕВНОГО БОНУСА ====== -->
 <div id="bonusModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--bonus">
-        <h2>🎁 Ежедневный бонус!</h2>
+        <h2><img class="modal-title-icon" src="gift.png" alt=""> Ежедневный бонус!</h2>
         <div style="text-align:center; padding: 8px 0 4px;">
-            <div style="font-size: 48px; margin-bottom: 8px;">🎁</div>
+            <div class="bonus-modal__icon"><img src="gift.png" alt=""></div>
+
             <p style="font-size: 18px; font-weight: 600; color: var(--theme-text, #1f2937);">
                 Посмотреть рекламу и получить +5 слов к прогрессу?
             </p>
@@ -225,9 +248,10 @@
             <button class="bonus-modal__btn bonus-modal__btn--cancel" onclick="closeBonusModal()">
                 ❌Нет, спасибо
             </button>
-            <button class="bonus-modal__btn bonus-modal__btn--confirm" onclick="claimDailyBonus()">
-                📺Взять бонус
+             <button class="bonus-modal__btn bonus-modal__btn--confirm" onclick="claimDailyBonus()">
+                <img class="btn-icon-inline" src="tv.png" alt=""> Взять бонус
             </button>
+
         </div>
     </div>
 </div>
@@ -259,7 +283,7 @@
 <!-- ====== МОДАЛКА ПОДТВЕРЖДЕНИЯ ПЕРЕЗАПУСКА ====== -->
 <div id="restartModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--restart">
-        <h2>🔄 Начать заново?</h2>
+    <h2><img class="modal-title-icon" src="refresh.png" alt=""> Начать заново?</h2>
         <p style="text-align:center; color: var(--theme-muted, #6b7280); font-size:16px; margin-bottom:24px;">
             Все очки этого уровня будут потеряны
         </p>
@@ -277,7 +301,7 @@
 <div id="rulesModal" class="modal-overlay">
     <div class="modal-overlay__content">
         <button class="modal-overlay__close" id="rulesModalClose">✕</button>
-        <h2>📖 Как играть</h2>
+     <h2><img class="modal-title-icon" src="help.png" alt=""> Как играть</h2>
         <div class="modal-overlay__body">
             <div class="modal-overlay__rule">
                 <span class="modal-overlay__emoji">📝</span>
@@ -301,14 +325,14 @@
                 </div>
             </div>
             <div class="modal-overlay__rule">
-                <span class="modal-overlay__emoji">💡</span>
+       <span class="modal-overlay__emoji"><img class="modal-title-icon" src="hint.png" alt=""></span>
                 <div>
                     <strong>Используйте подсказки</strong>
                     <p>У вас есть подсказки. Используйте их, когда застряли.</p>
                 </div>
             </div>
             <div class="modal-overlay__rule">
-                <span class="modal-overlay__emoji">🏆</span>
+         <span class="modal-overlay__emoji"><img class="modal-title-icon" src="cup.png" alt=""></span>
                 <div>
                     <strong>Соревнуйтесь</strong>
                     <p>Набирайте очки, проходите уровни и соберите все достижения!</p>
@@ -345,7 +369,7 @@
                                             <div id="themeModal" class="modal-overlay">
                                                 <div class="modal-overlay__content modal-overlay__content--theme">
                                                     <button class="modal-overlay__close" id="themeModalClose">✕</button>
-                                                    <h2>🎨 Выберите тему</h2>
+                           <h2><img class="modal-title-icon" src="palitra.png" alt=""> Выберите тему</h2>
                                                     <div class="theme-list">
                                                         <button class="theme-item" data-theme="light">
                                                             <span class="theme-item__circle" style="background:#f5f5f5; border:2px solid #ddd;"></span>
@@ -391,13 +415,26 @@
                     <span class="stat-value" id="timer">02:00</span>
                 </div>
             </div>
-            <div class="action-buttons">
-                <button class="action-btn" id="hintBtn" title="Подсказка">💡 <span id="hintCount">5</span></button>
-                <button class="action-btn" id="soundBtn" title="Звук">🔊</button>
-        <button class="action-btn" id="gameMapBtn" title="Карта пути">🗺️</button>
-                <button class="action-btn" id="restartBtn" title="Начать заново">🔄</button>
-                    <button class="action-btn" id="menuBtn" title="В меню">🏠</button> 
-            </div>
+<div class="action-buttons">
+    <button class="action-btn action-btn--hint" id="hintBtn" title="Подсказка">
+        <img src="hint.png" alt="Подсказка">
+        <span id="hintCount">5</span>
+    </button>
+    <button class="action-btn action-btn--img" id="soundBtn" title="Звук">
+        <img src="soundon.png" alt="Звук">
+    </button>
+    <button class="action-btn action-btn--img" id="gameMapBtn" title="Карта пути">
+        <img src="map.png" alt="Карта пути">
+    </button>
+    <button class="action-btn action-btn--img" id="restartBtn" title="Начать заново">
+        <img src="refresh.png" alt="Начать заново">
+    </button>
+    <button class="action-btn action-btn--img" id="menuBtn" title="В меню">
+        <img src="home.png" alt="В меню">
+    </button> 
+</div>
+
+
         </div>
 
         <!-- Основное слово -->
@@ -453,7 +490,8 @@
 <!-- ====== МОДАЛКА ПОДТВЕРЖДЕНИЯ ВЫХОДА В МЕНЮ ====== -->
 <div id="exitModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--exit">
-        <h2>🏠 Выйти в меню?</h2>
+<h2><img class="modal-title-icon" src="home.png" alt=""> Выйти в меню?</h2>
+
         <p style="text-align:center; color: var(--theme-muted, #6b7280); font-size:16px; margin-bottom:24px;">
             Весь прогресс текущего уровня будет потерян.
         </p>
@@ -461,9 +499,10 @@
             <button class="exit-modal__btn exit-modal__btn--cancel" id="exitModalCancel">
                 ❌ Отмена
             </button>
-            <button class="exit-modal__btn exit-modal__btn--confirm" id="exitModalConfirm">
-                ✅ Меню
-            </button>
+<button class="exit-modal__btn exit-modal__btn--confirm" id="exitModalConfirm">
+    <img class="btn-icon-inline" src="home.png" alt=""> В меню
+</button>
+
         </div>
     </div>
 </div>
@@ -473,8 +512,8 @@
             <h2>🎉 Уровень пройден!</h2>
             <div class="modal-stats" id="modalStats"></div>
             <div class="modal-buttons">
-                <button class="modal-btn modal-next" id="modalNextBtn">➡️ Следующий уровень</button>
-                <button class="modal-btn modal-restart" id="modalRestartBtn">🔄 Начать заново</button>
+         <button class="modal-btn modal-restart" id="modalRestartBtn"><img class="btn-icon-inline" src="refresh.png" alt=""> Начать заново</button>
+
             </div>
         </div>
     </div>
@@ -498,17 +537,19 @@
 <!-- ====== МОДАЛКА ПОДСКАЗОК С РЕКЛАМОЙ ====== -->
 <div id="hintAdModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--hint-ad">
-        <h2>💡 Подсказки кончились!</h2>
-        <div class="hint-ad-icon">📺</div>
+    <h2><img class="modal-title-icon" src="hint.png" alt=""> Подсказки кончились!</h2>
+        <div class="hint-ad-icon"><img src="tv.png" alt="" style="width:72px;height:72px;object-fit:contain;"></div>
+
         <div class="hint-ad-title">Посмотрите рекламу и получите <strong>3 подсказки</strong>!</div>
         <div class="hint-ad-subtitle">Если реклама недоступна, вы всё равно получите 1 подсказку</div>
         <div class="hint-ad-modal__buttons">
             <button class="hint-ad-modal__btn hint-ad-modal__btn--cancel" onclick="closeHintAdModal()">
                 ❌ Отмена
             </button>
-            <button class="hint-ad-modal__btn hint-ad-modal__btn--confirm" onclick="getHintsViaAd()">
-                🎁 Подсказки
+            <button class="hint-ad-modal__btn hint-ad-modal__btn--confirm hint-ad-btn--watch" onclick="getHintsViaAd()">
+                <img class="btn-icon-inline" src="gift.png" alt=""> Подсказки
             </button>
+
         </div>
     </div>
 </div>
@@ -516,22 +557,25 @@
 <!-- ====== МОДАЛКА ЗАВЕРШЕНИЯ ИГРЫ (ВРЕМЯ ВЫШЛО) ====== -->
 <div id="gameOverModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--gameover">
-        <div class="gameover-icon">⏰</div>
-        <h2>Время вышло!</h2>
+        <div class="gameover-icon"><img src="terpenie.png" alt=""></div>
+        <h2><img class="modal-title-icon" src="terpenie.png" alt=""> Время вышло!</h2>
+
         <p class="gameover-text">Игра окончена. Но впереди ещё много интересных слов!</p>
         <div class="gameover-stats" id="gameoverStats">
             <!-- Статистика будет заполняться JS -->
         </div>
         <div class="gameover-buttons">
-            <button class="gameover-btn gameover-btn--menu" onclick="gameOverToMenu()">
-                🏠 Меню
+ <button class="gameover-btn gameover-btn--restart" onclick="gameOverRestart()">
+    <img class="btn-icon-inline" src="refresh.png" alt=""> Начать заново
+</button>
+<button class="gameover-btn gameover-btn--menu" onclick="gameOverToMenu()">
+    <img class="btn-icon-inline" src="home.png" alt=""> В меню
+</button>
+
+                <button class="gameover-btn gameover-btn--continue" onclick="gameOverContinueWithAd()">
+                <img class="btn-icon-inline" src="tv.png" alt=""> +2 мин
             </button>
-            <button class="gameover-btn gameover-btn--restart" onclick="gameOverRestart()">
-                🔄 Новая игра
-            </button>
-            <button class="gameover-btn gameover-btn--continue" onclick="gameOverContinueWithAd()">
-                📺 +2 мин
-            </button>
+
         </div>
     </div>
 </div>
@@ -540,22 +584,53 @@
 <div id="achievementsModal" class="modal-overlay">
     <div class="modal-overlay__content modal-overlay__content--achievements">
         <button class="modal-overlay__close" id="achievementsModalClose">✕</button>
-        <h2>🏆 Достижения</h2>
+<h2><img class="modal-title-icon" src="cup.png" alt=""> Достижения</h2>
         <div class="achievements-grid" id="achievementsGrid">
             <!-- Список достижений будет сгенерирован JS -->
         </div>
-        <button class="modal-overlay__start-btn" id="achievementsModalBtn">📊 Закрыть</button>
+        <button class="modal-overlay__start-btn" id="achievementsModalBtn">Закрыть</button>
     </div>
 </div>
 
 <div class="modal-overlay" id="progressMapModal">
   <div class="modal-overlay__content modal-overlay__content--map">
     <button class="modal-overlay__close" id="progressMapClose">✕</button>
-    <h2>🗺️ Ваш путь</h2>
+<h2><img class="modal-title-icon" src="map.png" alt=""> Ваш путь</h2>
+
+      <div class="map-cycle-label" id="mapCycleLabel">Ранг 1 · 0 / 100 слов</div>
     <div class="map-wrap">
       <img src="map.jpg" class="map-img" alt="">
       <img src="player.png" class="map-player" id="mapPlayer" alt="">
     </div>
+  </div>
+</div>
+<!-- ====== МОДАЛКА ПРОФИЛЯ ИГРОКА ====== -->
+<div class="modal-overlay" id="playerModal">
+  <div class="modal-overlay__content player-modal">
+    <button class="modal-overlay__close" id="playerModalClose" type="button">✕</button>
+ <h2><img class="modal-title-icon" src="player.png" alt=""> Профиль игрока</h2>
+
+    <div class="player-card__top">
+      <img class="player-card__avatar" src="cat.png" alt="Кот">
+      <div class="player-card__info">
+        <div class="player-card__rank-row">
+          <div class="player-card__rank" id="playerRankTitle">Ранг 1</div>
+          <span class="player-card__max-badge" id="playerRankMaxBadge" hidden>МАКС</span>
+        </div>
+        <div class="player-card__title" id="playerTitleName">Новичок</div>
+      </div>
+    </div>
+    <div class="player-progress">
+      <div class="player-progress__head">
+        <span>До следующего ранга</span>
+        <span id="playerProgressText">0 / 100</span>
+      </div>
+      <div class="player-progress__bar">
+        <div class="player-progress__fill" id="playerProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="player-stats-list" id="playerStatsList"></div>
+    <button class="modal-overlay__start-btn" id="playerModalOk" type="button">✨ Отлично</button>
   </div>
 </div>
 
