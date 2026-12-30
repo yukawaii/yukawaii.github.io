@@ -14,5 +14,5 @@
         `%c🎮 Платформа: ${platform.toUpperCase()}`,
         'color:#e94560;font-weight:bold;font-size:14px;',
         `| UserID: ${userId} | Префикс: "${storagePrefix || '(нет)'}"`
-    );
+    ); 
 })();
