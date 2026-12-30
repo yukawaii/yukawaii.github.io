@@ -70,7 +70,7 @@
       </h1>
       <p class="start-subtitle">Для всей семьи</p>
       <div class="start-stats">
-        <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--points" style="--sprite-size:1.4em"></span><span id="startScoreValue">0</span></span><span class="start-stat__label">Ягоды</span></div>
+        <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--points" style="--sprite-size:1.4em"></span><span id="startScoreValue">0</span></span><span class="start-stat__label">Вишня</span></div>
         <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--bogatstvo" style="--sprite-size:1.4em"></span><span id="startMaxLevelValue">1</span></span><span class="start-stat__label">Макс. Ур.</span></div>
       </div>
       <div class="start-right">
@@ -78,14 +78,17 @@
           <span class="start-play-icon" aria-hidden="true">▶</span>
           <span>Играть</span>
         </button>
-        <button class="start-help-btn" id="startCategoriesBtn" type="button">
-          <span class="sprite sprite--map" style="--sprite-size:1.1em"></span>
-          Категории
-        </button>
-                <button class="start-help-btn" id="startPlayerBtn" type="button">
-          <span class="sprite sprite--player" style="--sprite-size:1.1em"></span>
-          Игрок
-        </button>
+        <div class="start-row-duo">
+          <button class="start-help-btn" id="startCategoriesBtn" type="button">
+            <span class="sprite sprite--map" style="--sprite-size:1.1em"></span>
+            Категории
+          </button>
+          <button class="start-help-btn" id="startPlayerBtn" type="button">
+            <span class="sprite sprite--player" style="--sprite-size:1.1em"></span>
+            Игрок
+          </button>
+        </div>
+
 
         <button class="start-help-btn" id="startHelpBtn" type="button">
           <span class="sprite sprite--help" style="--sprite-size:1.1em"></span>
@@ -138,6 +141,13 @@
     <div id="gameScreen" class="screen hidden">
       <div class="game-header">
         <button class="back-btn" id="backBtn" aria-label="Назад" title="Назад">←</button>
+        <div class="game-progress-row" id="gameProgressRow">
+          <span class="rank-badge" id="gameRankBadge">Ранг 1: Новичок</span>
+          <div class="level-progress" id="gameLevelProgress">
+            <span class="level-progress__text" id="gameLevelText">Ур. 1 • 0/5</span>
+            <div class="level-progress__bar"><div class="level-progress__fill" id="gameLevelFill" style="width:0%"></div></div>
+          </div>
+        </div>
         <div class="game-score"><span class="sprite sprite--points"></span> <span id="gameScoreValue">0</span></div>
         <div class="game-header-actions">
           <button class="back-btn" id="gameMapBtn" aria-label="Карта" title="Карта" ><span class="sprite sprite--map"></span></button>
@@ -145,10 +155,14 @@
           <button class="back-btn" id="soundBtn" aria-label="Звук" title="Звук"><span class="sprite sprite--soundon"></span></button>
         </div>
       </div>
-<div class="category-label" id="categoryLabel">
-  <span id="categoryLabelText"></span>
-  <span class="bonus-counter" id="bonusCounter" style="display:none"></span>
-</div>
+      <div class="category-label" id="categoryLabel">
+        <span id="categoryLabelText"></span>
+        <span class="combo-badge" id="comboBadge" style="display:none">Комбо ×2</span>
+        <span class="bonus-counter" id="bonusCounter" style="display:none"></span>
+      </div>
+
+
+
       <div class="riddle-text" id="riddleText"></div>
       <div class="answer-slots" id="answerSlots"></div>
       <div class="hints-row">
@@ -169,11 +183,13 @@
       <h2><span class="sprite sprite--help" style="--sprite-size:1.5em"></span> Как играть</h2>
       <div class="rules-list">
     <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-think" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Изучите ассоциации</div><div class="rule__text">Сверху открыты 3 слова-подсказки. Поймите, какое слово их объединяет.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">4-я ассоциация за рекламу</div><div class="rule__text">Если сложно отгадать, нажмите на закрытую 4-ю карточку и посмотрите короткую рекламу.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Соберите слово из букв</div><div class="rule__text">Снизу перемешаны буквы: буквы ответа и несколько лишних. Нажимайте на буквы по порядку.</div></div></div>
-         <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Подсказка за рекламу</div><div class="rule__text">Каждая подсказка активируется после просмотра короткой рекламы до конца.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Закрытые категории</div><div class="rule__text">Категории открываются за Ягоды или за рекламу.</div></div></div>
-        <div class="rule"><span class="rule__icon"><span class="sprite sprite--points" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Ягоды</div><div class="rule__text">+1 ягода за каждую правильно решённую ассоциацию. Каждая 15-я ассоциация даёт ×2 ягод!</div></div></div>
+    <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Дополнительные слова</div><div class="rule__text">На 5 уровне и выше открыты 2 ассоциации: угадайте сразу за +2 <span class="sprite sprite--points" style="--sprite-size:1.25em"></span>! Откройте больше ассоциаций за <span class="sprite sprite--points" style="--sprite-size:1.25em"></span> или рекламу.</div></div></div>
+
+    <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Соберите слово из букв</div><div class="rule__text">Снизу перемешаны буквы: буквы ответа и несколько лишних. Нажимайте на буквы по порядку.</div></div></div>
+        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Подсказки</div><div class="rule__text">Активируются за <span class="sprite sprite--points" style="--sprite-size:1.25em"></span> или бесплатно за просмотр рекламы.</div></div></div>
+        <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Закрытые категории</div><div class="rule__text">Категории открываются за <span class="sprite sprite--points" style="--sprite-size:1.25em"></span> или за рекламу.</div></div></div>
+        <div class="rule"><span class="rule__icon"><span class="sprite sprite--points" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Награды</div><div class="rule__text">+1 <span class="sprite sprite--points" style="--sprite-size:1.25em"></span> за каждую решённую ассоциацию. Каждая 15-я ассоциация даёт ×2 <span class="sprite sprite--points" style="--sprite-size:1.25em"></span>!</div></div></div>
+
       </div>
       <button class="modal-btn modal-btn--confirm" id="rulesStartBtn" style="width:100%"><span class="sprite sprite--i2-check" style="--sprite-size:1em"></span> Понятно!</button>
       <button class="modal-btn modal-btn--cancel" id="tutorialStartBtn" style="width:100%;margin-top:10px"><span class="sprite sprite--i2-corona" style="--sprite-size:1em"></span> Обучение</button>
@@ -201,15 +217,17 @@
   </div>
   <div class="modal-overlay" id="hintAdModal">
     <div class="modal-content">
-      <h2><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Подсказка</h2>
-      <div style="margin:8px 0"><span class="sprite sprite--i2-tv" style="--sprite-size:3.5em"></span></div>
-      <p>Посмотрите короткую рекламу, чтобы получить подсказку</p>
-      <div class="modal-buttons">
+      <button class="modal-close" id="hintModalCloseBtn">✕</button>
+      <h2 id="hintModalTitle"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Подсказка</h2>
+      <p id="hintModalText">Выберите способ получения подсказки</p>
+      <div class="modal-buttons" style="flex-direction:column;gap:8px;">
+        <button class="modal-btn modal-btn--confirm" id="hintBuyBtn"></button>
+        <button class="modal-btn modal-btn--confirm" id="hintAdConfirmBtn"><span class="sprite sprite--i2-tv" style="--sprite-size:1.2em"></span> Бесплатно</button>
         <button class="modal-btn modal-btn--cancel" id="hintAdCancelBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1em"></span> Отмена</button>
-        <button class="modal-btn modal-btn--confirm" id="hintAdConfirmBtn"> Смотреть <span class="sprite sprite--i2-tv" style="--sprite-size:1em"></span></button>
       </div>
     </div>
   </div>
+
   <div class="modal-overlay" id="unlockCategoryModal">
     <div class="modal-content">
       <button class="modal-close" id="unlockModalClose">✕</button>
@@ -258,7 +276,7 @@
         <h2>Профиль игрока</h2>
         <div class="player-card__top">
 <div class="player-card__avatar" aria-hidden="true">
-    <span class="sprite sprite--cat" style="--sprite-size:48px"></span>
+    <span class="sprite sprite--player" style="--sprite-size:66px"></span>
 </div>
 
            <div class="player-card__info">

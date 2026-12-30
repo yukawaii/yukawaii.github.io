@@ -65,7 +65,7 @@ const KEY = P + 'proverbs_theme_v1';
       </h1>
       <p class="start-subtitle">Для всей семьи</p>
       <div class="start-stats">
-        <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--points" style="--sprite-size:1.4em"></span><span id="startScoreValue">0</span></span><span class="start-stat__label">Ягоды</span></div>
+        <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--points" style="--sprite-size:1.4em"></span><span id="startScoreValue">0</span></span><span class="start-stat__label">Ежевика</span></div>
         <div class="start-stat"><span class="start-stat__row"><span class="sprite sprite--bogatstvo" style="--sprite-size:1.4em"></span><span id="startMaxLevelValue">1</span></span><span class="start-stat__label">Макс. Ур.</span></div>
       </div>
       <div class="start-right">
@@ -135,10 +135,18 @@ const KEY = P + 'proverbs_theme_v1';
 </div>
   </div>
   <div id="gameScreen" class="screen hidden">
-<div class="game-header">
-<button class="back-btn" id="backBtn" aria-label="Назад" title="Назад">←</button>
-<div class="game-score"><span class="sprite sprite--points"></span> <span id="gameScoreValue">0</span></div>
-<div class="game-header-actions">
+      <div class="game-header">
+        <button class="back-btn" id="backBtn" aria-label="Назад" title="Назад">←</button>
+        <div class="game-progress-row" id="gameProgressRow">
+          <span class="rank-badge" id="gameRankBadge">Ранг 1: Новичок</span>
+          <div class="level-progress" id="gameLevelProgress">
+            <span class="level-progress__text" id="gameLevelText">Ур. 1 • 0/5</span>
+            <div class="level-progress__bar"><div class="level-progress__fill" id="gameLevelFill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="game-score"><span class="sprite sprite--points"></span> <span id="gameScoreValue">0</span></div>
+        <div class="game-header-actions">
+
          <button class="back-btn" id="gameMapBtn" aria-label="Карта" title="Карта"><span class="sprite sprite--map"></span></button>
   <button class="back-btn" id="gameRulesBtn" aria-label="Как играть" title="Как играть"><span class="sprite sprite--help"></span></button>
     <button class="back-btn" id="soundBtn" aria-label="Звук" title="Звук"><span class="sprite sprite--soundon"></span></button>
@@ -146,6 +154,7 @@ const KEY = P + 'proverbs_theme_v1';
 </div>
 <div class="category-label" id="categoryLabel">
   <span id="categoryLabelText"></span>
+     <span class="combo-badge" id="comboBadge" style="display:none">Комбо: 2</span>
   <span class="bonus-counter" id="bonusCounter" style="display:none"></span>
 </div>
     <div class="riddle-text" id="riddleText"></div>
@@ -166,12 +175,12 @@ const KEY = P + 'proverbs_theme_v1';
     <button class="modal-close" id="rulesCloseBtn">✕</button>
 <h2><span class="sprite sprite--help" style="--sprite-size:1.5em"></span> Как играть</h2>
     <div class="rules-list">
-     <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-think" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Прочитайте подсказку</div><div class="rule__text">Сверху дан смысл народной пословицы. Отгадайте, о чём она.</div></div></div>
+     <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-think" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Прочитайте описание</div><div class="rule__text">На свитке написан смысл народной пословицы. Отгадайте, что это за пословица и как она звучит.</div></div></div>
 <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Соберите пословицу из слов</div><div class="rule__text">Рядом перемешаны слова: слова пословицы и несколько лишних. Нажимайте на слова по порядку.</div></div></div>
 <div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Используйте подсказки</div><div class="rule__text">«Убрать лишнее» — удалит одно лишнее слово из кучи.</div></div></div>
-<div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Подсказка за рекламу</div><div class="rule__text">Каждая подсказка активируется после просмотра короткой рекламы до конца.</div></div></div>
-<div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Закрытые категории</div><div class="rule__text">Категории можно открыть за Ягоды или за просмотр рекламы.</div></div></div>
-<div class="rule"><span class="rule__icon"><span class="sprite sprite--points" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Ягоды</div><div class="rule__text">+1 ягода за каждую правильно собранную пословицу.</div></div></div>
+<div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Подсказка за рекламу</div><div class="rule__text">Подсказки открываются за <span class="sprite sprite--points" style="--sprite-size:1.25em"></span> или бесплатно за просмотр рекламы</div></div></div>
+<div class="rule"><span class="rule__icon"><span class="sprite sprite--i2-locked" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Закрытые категории</div><div class="rule__text">Категории можно открыть за ежевику или за просмотр рекламы.</div></div></div>
+<div class="rule"><span class="rule__icon"><span class="sprite sprite--points" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Ежевика</div><div class="rule__text">+1 <span class="sprite sprite--points" style="--sprite-size:1.3em"></span> за каждую правильно собранную пословицу.</div></div></div>
 <div class="rule"><span class="rule__icon"><span class="sprite sprite--palitra" style="--sprite-size:1.5em"></span></span><div><div class="rule__title">Проверка</div><div class="rule__text">После сборки нажмите «Проверка». Верные слова станут зелёными, стоящие не на месте — синими, лишние — красными. Нажмите на слово в ряду, чтобы вернуть его в кучу.</div></div></div>
 </div>
 <button class="modal-btn modal-btn--confirm" id="rulesStartBtn" style="width:100%"><span class="sprite sprite--i2-check" style="--sprite-size:1.5em"></span> Понятно!</button>
@@ -199,15 +208,17 @@ const KEY = P + 'proverbs_theme_v1';
   </div>
 </div>
 <div class="modal-overlay" id="hintAdModal">
-  <div class="modal-content">
-<h2><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Подсказка</h2>
-<div style="margin:8px 0"><span class="sprite sprite--i2-tv" style="--sprite-size:3.5em"></span></div>
-<p>Посмотрите короткую рекламу, чтобы получить подсказку</p>
-<div class="modal-buttons">
-  <button class="modal-btn modal-btn--cancel" id="hintAdCancelBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1.5em"></span> Отмена</button>
-  <button class="modal-btn modal-btn--confirm" id="hintAdConfirmBtn"> Смотреть <span class="sprite sprite--i2-tv" style="--sprite-size:1.5em"></span></button>
-</div>
-  </div>
+    <div class="modal-content">
+      <button class="modal-close" id="hintModalCloseBtn">✕</button>
+      <h2 id="hintModalTitle"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Подсказка</h2>
+      <p id="hintModalText">Выберите способ получения подсказки</p>
+      <div class="modal-buttons" style="flex-direction:column;gap:8px;">
+        <button class="modal-btn modal-btn--confirm" id="hintBuyBtn"></button>
+        <button class="modal-btn modal-btn--confirm" id="hintAdConfirmBtn"><span class="sprite sprite--i2-tv" style="--sprite-size:1.2em"></span> Бесплатно</button>
+        <button class="modal-btn modal-btn--cancel" id="hintAdCancelBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1em"></span> Отмена</button>
+      </div>
+    </div>
+
 </div>
 <div class="modal-overlay" id="unlockCategoryModal">
   <div class="modal-content">
@@ -257,7 +268,7 @@ const KEY = P + 'proverbs_theme_v1';
         <h2>Профиль игрока</h2>
         <div class="player-card__top">
 <div class="player-card__avatar" aria-hidden="true">
-    <span class="sprite sprite--cat" style="--sprite-size:48px"></span>
+    <span class="sprite sprite--player"  style="--sprite-size:70px"></span>
 </div>
 
            <div class="player-card__info">
