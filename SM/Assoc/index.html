@@ -155,27 +155,30 @@
           <button class="back-btn" id="soundBtn" aria-label="Звук" title="Звук"><span class="sprite sprite--soundon"></span></button>
         </div>
       </div>
-      <div class="category-label" id="categoryLabel">
-        <span id="categoryLabelText"></span>
-        <span class="combo-badge" id="comboBadge" style="display:none">Комбо ×2</span>
-        <span class="bonus-counter" id="bonusCounter" style="display:none"></span>
+      <div class="game-col-left">
+        <div class="hints-row">
+          <button class="hint-btn" id="hintFirstBtn"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Первая буква</button>
+          <button class="hint-btn" id="hintRemoveBtn"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Убрать лишнюю</button>
+        </div>
+        <div class="letters-pool" id="lettersPool"></div>
+        <div class="controls-row">
+          <button class="backspace-btn" id="shuffleBtn" title="Перемешать"><span class="sprite sprite--i2-refresh" style="--sprite-size:1.4em"></span></button>
+          <button class="backspace-btn" id="backspaceBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1.4em"></span></button>
+          <button class="submit-btn" id="submitBtn" disabled><span class="sprite sprite--i2-check" style="--sprite-size:1.5em"></span> Проверка</button>
+        </div>
       </div>
 
-
-
-      <div class="riddle-text" id="riddleText"></div>
-      <div class="answer-slots" id="answerSlots"></div>
-      <div class="hints-row">
-        <button class="hint-btn" id="hintFirstBtn"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Первая буква</button>
-        <button class="hint-btn" id="hintRemoveBtn"><span class="sprite sprite--i2-hint" style="--sprite-size:1.5em"></span> Убрать лишнюю</button>
-      </div>
-      <div class="letters-pool" id="lettersPool"></div>
-      <div class="controls-row">
-        <button class="backspace-btn" id="shuffleBtn" title="Перемешать"><span class="sprite sprite--i2-refresh" style="--sprite-size:1.4em"></span></button>
-        <button class="backspace-btn" id="backspaceBtn"><span class="sprite sprite--i2-chancel-error" style="--sprite-size:1.4em"></span></button>
-        <button class="submit-btn" id="submitBtn" disabled><span class="sprite sprite--i2-check" style="--sprite-size:1.5em"></span> Проверка</button>
+      <div class="game-col-right">
+        <div class="category-label" id="categoryLabel">
+          <span id="categoryLabelText"></span>
+          <span class="combo-badge" id="comboBadge" style="display:none">Комбо ×2</span>
+          <span class="bonus-counter" id="bonusCounter" style="display:none"></span>
+        </div>
+        <div class="riddle-text" id="riddleText"></div>
+        <div class="answer-slots" id="answerSlots"></div>
       </div>
     </div>
+
   </div>
   <div class="modal-overlay" id="rulesModal">
     <div class="modal-content">
